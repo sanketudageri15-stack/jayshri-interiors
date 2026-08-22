@@ -1,0 +1,52 @@
+/* ── SYSTEM POINTER INTERACTION MANAGEMENT ── */
+.hide-system-pointer,
+.hide-system-pointer * {
+  cursor: none !important;
+}
+
+/* ── BASE LAYER ── */
+.luxury-trailing-dot {
+  width: 80px;
+  height: 80px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999999;
+  border-radius: 50%;
+  opacity: 1;
+  box-sizing: border-box;
+  background-color: #c5a880; 
+  box-shadow: 0 0 10px rgba(197, 168, 128, 0.2);
+  border: 1px solid transparent;
+  transform-origin: center center;
+  will-change: transform; /* Signals the GPU to handle this element seamlessly */
+
+  /* Absolutely NO transitions on sizing, transform, or layout to prevent snapping conflicts */
+  transition: opacity 0.3s ease;
+}
+
+/* ── STATE: TEXT LENS INVERSION ── */
+.luxury-trailing-dot.text-mode {
+  background-color: #ffffff; 
+  mix-blend-mode: difference;
+  box-shadow: none;
+}
+
+/* ── STATE: PORTFOLIO SHOWCASE HOVER ── */
+.luxury-trailing-dot.project-mode {
+  background-color: #1c1712; 
+  border: 1px solid #c5a880;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.project-badge-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #c5a880;
+  font-weight: 500;
+}

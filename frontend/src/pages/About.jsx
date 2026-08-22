@@ -1,11 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Eye, Heart, Gem, Users, Award, Clock, ArrowRight, Lightbulb, PenLine, Hammer, CheckSquare } from 'lucide-react'
+import { Eye, Heart, Gem, Users, Award, Clock, ArrowRight, Lightbulb, Compass, Palette, Hammer, CheckSquare } from 'lucide-react'
 import SectionReveal from '../components/SectionReveal'
 
 const process = [
-  { icon: <PenLine size={22} />, num: '01', title: 'Discovery & Brief', desc: 'We begin with an in-depth consultation to understand your lifestyle, tastes, and vision for your space.' },
-  { icon: <Eye size={22} />, num: '02', title: 'Concept & Design', desc: 'Our designers craft a custom concept with mood boards, 3D renders, and detailed material selections.' },
+  { icon: <Compass size={22} />, num: '01', title: 'Discovery & Brief', desc: 'We begin with an in-depth consultation to understand your lifestyle, tastes, and vision for your space.' },
+  { icon: <Palette size={22} />, num: '02', title: 'Concept & Design', desc: 'Our designers craft a custom concept with mood boards, 3D renders, and detailed material selections.' },
   { icon: <Hammer size={22} />, num: '03', title: 'Execution', desc: 'Our skilled craftsmen bring the designs to life using premium materials and meticulous attention to detail.' },
   { icon: <CheckSquare size={22} />, num: '04', title: 'Handover', desc: 'After a thorough quality check, we deliver your beautifully finished space with a final walkthrough.' },
 ]
@@ -20,6 +20,9 @@ const values = [
 ]
 
 export default function About() {
+  // Track which process card is currently hovered
+  const [hoveredIndex, setHoveredIndex] = useState(null)
+
   return (
     <main>
       {/* ── PAGE HERO ── */}
@@ -93,25 +96,96 @@ export default function About() {
       </section>
 
       {/* ── PROCESS ── */}
-      <section className="section section-warm">
+      <section className="section section-warm" style={{ backgroundColor: '#f4ebe1', padding: '5rem 0' }}>
         <div className="container">
           <SectionReveal className="text-center">
-            <span className="section-label">How We Work</span>
-            <h2 className="display-lg">Our Design Process</h2>
-            <div className="divider divider-center" />
-            <p className="body-lg" style={{ maxWidth: 520, margin: '0 auto' }}>
+            <span className="section-label" style={{ letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: '0.85rem', color: 'var(--bronze)' }}>How We Work</span>
+            <h2 className="display-lg" style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', fontWeight: 400, color: '#292524', marginTop: '0.5rem' }}>Our Design Process</h2>
+            <div className="divider divider-center" style={{ width: '60px', height: '2px', backgroundColor: 'var(--bronze)', margin: '1.5rem auto' }} />
+            <p className="body-lg" style={{ maxWidth: 520, margin: '0 auto', color: '#57534e', lineHeight: 1.6 }}>
               A structured, transparent process that takes your project from vision to reality—on time and on budget.
             </p>
           </SectionReveal>
 
-          <div className="process-grid">
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', 
+            gap: '24px', 
+            marginTop: '3.5rem' 
+          }}>
             {process.map((p, i) => (
               <SectionReveal key={i} delay={i * 80}>
-                <div className="process-card">
-                  <div className="process-num">{p.num}</div>
-                  <div className="process-icon">{p.icon}</div>
-                  <div className="process-title">{p.title}</div>
-                  <p className="process-desc">{p.desc}</p>
+                <div 
+                  onMouseEnter={() => setHoveredIndex(i)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  style={{ 
+                    position: 'relative', 
+                    backgroundColor: '#ffffff', 
+                    borderRadius: '16px', 
+                    padding: '32px 24px', 
+                    border: '1px solid #e7e5e4',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    textAlign: 'center',
+                    
+                    // Smooth Lift & Dynamic Shadow Transitions
+                    transform: hoveredIndex === i ? 'translateY(-8px)' : 'translateY(0px)',
+                    boxShadow: hoveredIndex === i 
+                      ? '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' 
+                      : '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                    transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+                  }}
+                >
+                  {/* Floating step counter */}
+                  <span style={{ 
+                    position: 'absolute', 
+                    top: '16px', 
+                    right: '24px', 
+                    fontFamily: 'var(--font-display)', 
+                    fontSize: '1.75rem', 
+                    color: '#e7e5e4',
+                    fontWeight: 300,
+                    userSelect: 'none'
+                  }}>
+                    {p.num}
+                  </span>
+
+                  {/* Icon container */}
+                  <div style={{ 
+                    width: '56px', 
+                    height: '56px', 
+                    backgroundColor: 'rgba(217, 196, 177, 0.25)', 
+                    borderRadius: '12px', 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'center', 
+                    marginBottom: '24px', 
+                    color: 'var(--bronze)' 
+                  }}>
+                    {p.icon}
+                  </div>
+
+                  {/* Typography */}
+                  <h3 style={{ 
+                    fontFamily: 'var(--font-display)', 
+                    fontSize: '1.25rem', 
+                    fontWeight: 500, 
+                    color: '#1c1917', 
+                    marginBottom: '12px',
+                    letterSpacing: '0.02em'
+                  }}>
+                    {p.title}
+                  </h3>
+                  <p style={{ 
+                    fontSize: '0.875rem', 
+                    lineHeight: '1.6', 
+                    color: '#78716c', 
+                    margin: 0,
+                    padding: '0 4px'
+                  }}>
+                    {p.desc}
+                  </p>
                 </div>
               </SectionReveal>
             ))}
@@ -148,10 +222,10 @@ export default function About() {
           <SectionReveal>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 32, textAlign: 'center' }}>
               {[
-                { num: '150+', label: 'Projects Completed', icon: <Award size={28} /> },
-                { num: '8+',   label: 'Years of Expertise', icon: <Clock size={28} /> },
-                { num: '200+', label: 'Happy Families',     icon: <Users size={28} /> },
-                { num: '100%', label: 'Satisfaction Rate',  icon: <Heart size={28} /> },
+                { num: '25+', label: 'Projects Completed', icon: <Award size={28} /> },
+                { num: '4+',   label: 'Years of Expertise', icon: <Clock size={28} /> },
+                { num: '4.5★', label:  'Rating' , icon: <Users size={28} /> },
+                { num: '98%', label: 'Satisfaction Rate',  icon: <Heart size={28} /> },
               ].map((s, i) => (
                 <div key={i}>
                   <div style={{ color: 'var(--gold)', marginBottom: 12, display: 'flex', justifyContent: 'center' }}>{s.icon}</div>
